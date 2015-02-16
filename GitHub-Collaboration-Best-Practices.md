@@ -7,7 +7,7 @@ The key words "**MUST**", "**MUST NOT**", "**REQUIRED**", "**SHALL**", "**SHALL 
 * Use [pull requests](https://help.github.com/articles/using-pull-requests/) whenever possible. Direct commits to `master` are acceptable only for trivial changes.
 * Use separate branches for each enhancement or fix you're working on, unless the circumstances dictate otherwise.
 * Give the branches appropriate names, e.g. `fix/238` (where _238_ is the issue number) or `ehn/my-awesome-feature`.
-* **DO NOT** merge new commits from `master` to your branches: either [rebase](http://git-scm.com/docs/git-rebase) your branches to `master` or wait till the final [merge](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging).
+* **DO NOT** merge new commits from `master` to your branches: either [rebase](http://git-scm.com/docs/git-rebase) your branches to `master` or wait till the final [merge](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) into `master`.
 
 ## Short step-by-step
 1. [Fork](https://help.github.com/articles/fork-a-repo/) the repo you want to contribute to into your account.
