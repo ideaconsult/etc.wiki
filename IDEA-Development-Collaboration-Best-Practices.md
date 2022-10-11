@@ -7,7 +7,7 @@ The key words "**MUST**", "**MUST NOT**", "**REQUIRED**", "**SHALL**", "**SHALL 
 * Use [pull requests](https://help.github.com/articles/about-pull-requests/) whenever possible. Direct commits to `master` are acceptable only for trivial changes.
 * Use separate branches for each enhancement or fix you're working on, unless the circumstances dictate otherwise.
 * Give the branches appropriate names, e.g. `fix/238` (where _238_ is the issue number) or `ehn/my-awesome-feature`.
-* **DO NOT** merge new commits from `master` to your branches: either [rebase](http://git-scm.com/docs/git-rebase) your branches to `master` or wait till the final [merge](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) into `master`.
+* **DO NOT** merge new commits from `master` to your branches: either [rebase](http://git-scm.com/docs/git-rebase) your branches to `master` or wait till the final [merge](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) into `master`.  See [Avoiding automatic merges on pull](#avoiding-automatic-merges-on-pull) below.
 
 ## Short step-by-step
 1. [Fork](https://help.github.com/articles/fork-a-repo/) the repo you want to contribute to into your account.
@@ -31,3 +31,46 @@ _For more detailed information, see [Syncing a fork](https://help.github.com/art
 1. `git checkout master` (or whatever branch you want to sync)
 1. `git merge upstream/master` (remember that in general you MUST keep your own commits in separate branches!)
 1. `git push origin master` (remember that _origin_ is the remote name of **your** fork; see `git remote -v`)
+
+### Avoiding automatic merges on pull
+
+To avoid the undesired automatic merge, set the following Git option in one of the two ways:
+
+* for this repo only:
+```sh
+git config pull.ff only
+```
+
+* for all Git repos:
+```sh
+git config --global pull.ff only
+```
+
+After setting the option, you may see the following message when pushing local commits:
+```
+fatal: Not possible to fast-forward, aborting.
+```
+
+This means there are remote commits that you don't have locally. To attempt automatic rebasing:
+```
+git pull --rebase
+```
+
+If there are conflicting changes, you will need to first resolve the conflicts (see [git rebase](https://git-scm.com/docs/git-rebase)).
+
+#### Notes
+If the above steps aren't carried out, recent versions of Git produce the following warning:
+```
+hint: Pulling without specifying how to reconcile divergent branches is
+hint: discouraged. You can squelch this message by running one of the following
+hint: commands sometime before your next pull:
+hint:
+hint:   git config pull.rebase false  # merge (the default strategy)
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+```
