@@ -35,29 +35,19 @@ _For more detailed information, see [Syncing a fork](https://help.github.com/art
 
 ### Avoiding automatic merges on pull
 
-To avoid the undesired automatic merge, set the following Git option in one of the two ways:
+To avoid the undesired automatic merge and attempt automatic rebase instead, set the following Git option in one of the two ways:
 
 * for this repo only:
 ```sh
-git config pull.ff only
+git config pull.rebase true
 ```
 
 * for all Git repos:
 ```sh
-git config --global pull.ff only
+git config --global pull.rebase true
 ```
 
-After setting the option, you may see the following message when pushing local commits:
-```
-fatal: Not possible to fast-forward, aborting.
-```
-
-This means there are remote commits that you don't have locally. To attempt automatic rebasing:
-```
-git pull --rebase
-```
-
-If there are conflicting changes, you will need to first resolve the conflicts (see [git rebase](https://git-scm.com/docs/git-rebase)).
+After setting the option, if are remote commits that you don't have locally the automatic rebase may fail. In these cases you'll need to resolve the conflicts by yourself. See [git rebase](https://git-scm.com/docs/git-rebase) for further details.
 
 #### Notes
 If the above steps aren't carried out, recent versions of Git produce the following warning:
